@@ -12,20 +12,6 @@ linked into `$HOME` with the `dot` tool.
 - `common/scripts/`, `linux/scripts/`, `mac/scripts/`, `windows/scripts/` — helpers that
   are **not** linked; they are run in place or copied by hand.
 
-## Commands
-- Link one set of dot files: `make common`, `make linux`, `make mac`
-  (each runs `dot link` inside that directory's `dotfiles/`; the target is `$HOME`)
-- **Full verification: `make check`** — currently a placeholder that only echoes
-  `ALL CHECKS PASSED`. No target detects the platform: you choose which directories to link.
-
-## Definition of Done
-A change is done only when:
-- `make check` is green, and the links for the directory you changed were confirmed with
-  `dot check` from inside that `dotfiles/` directory (`cd linux/dotfiles && dot check`).
-- The changed script was run once, or the reason it could not be run is stated.
-
-NOT done: "the file is written", "looks right", "works on my machine".
-
 ## Hard constraints (MUST / MUST NOT)
 1. MUST: link with `dot` from inside the relevant `dotfiles/` directory, not with `ln` or
    `cp`. `dot` keeps a timestamped backup of whatever it replaces, so an overridden
@@ -41,12 +27,3 @@ NOT done: "the file is written", "looks right", "works on my machine".
    untracked files, because this repo is public.
 5. MUST NOT: commit secrets, and never in `dotfiles/` — see rule 4.
 
-## Work rules
-- Priority order: correctness → performance → style.
-
-## Escalate to human (stop and ask)
-- Changing which `$HOME` paths are linked, or moving files between `common`/`linux`/`mac`.
-- Deleting anything from a `dotfiles/` tree (the file disappears from `$HOME` on the next
-  `dot link`, and `dot` does not remove the old link).
-- New external dependency or tool.
-- Anything that affects credentials, tokens, or keys.
