@@ -100,11 +100,11 @@ if [ -z "${VERSIONED_EXECUTABLE}" ]; then
     exit 1
 fi
 
-ln -sfn "$(pwd)/${VERSIONED_EXECUTABLE#./}" bin/hugo
-ln -sfn "$(pwd)" "${TARGET_DIR}/hugo"
+ln -sfn "$(pwd)/${VERSIONED_EXECUTABLE#./}" bin/hugo || exit 1
+ln -sfn "$(pwd)/bin/hugo" "${TARGET_DIR}/hugo" || exit 1
 
-mkdir -p "${LOCAL_BIN_DIR}"
-ln -sfn "$(pwd)" "${LOCAL_BIN_DIR}/hugo"
-ln -sfn "$(pwd)" "${LOCAL_BIN_DIR}/hugo_distribution"
+mkdir -p "${LOCAL_BIN_DIR}" || exit 1
+ln -sfn "$(pwd)/bin/hugo" "${LOCAL_BIN_DIR}/hugo" || exit 1
+ln -sfn "$(pwd)" "${LOCAL_BIN_DIR}/hugo_distribution" || exit 1
 
 echo "hugo ${VERSION} has successfully installed :-)"
