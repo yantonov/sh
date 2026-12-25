@@ -12,6 +12,13 @@ linked into `$HOME` with the `dot` tool.
 - `common/scripts/`, `linux/scripts/`, `mac/scripts/`, `windows/scripts/` — helpers that
   are **not** linked; they are run in place or copied by hand.
 
+## Link targets
+- `make common`, `make linux`, and `make mac` link the corresponding dotfiles.
+
+## Install targets
+- `make install-difftastic` runs `common/scripts/install/install-difftastic.sh`.
+- Keep the root Makefile help output in sync when adding or changing user-facing targets.
+
 ## Hard constraints (MUST / MUST NOT)
 1. MUST: link with `dot` from inside the relevant `dotfiles/` directory, not with `ln` or
    `cp`. `dot` keeps a timestamped backup of whatever it replaces, so an overridden
