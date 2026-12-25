@@ -11,3 +11,7 @@ It's assumed that there is a fixed order to apply settings (create symlinks to c
 
 (1), (2) are stored in this repo  
 (3) can be stored elsewhere
+
+#### Install tools
+
+Run `make install-prosecraft` to clone Prosecraft into `~/Development/git/cli/prosecraft` and run its `make install` target.
