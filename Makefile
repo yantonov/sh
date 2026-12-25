@@ -1,4 +1,4 @@
-.PHONY: help help-all install common linux mac install-difftastic check
+.PHONY: help help-all install common linux mac install-difftastic install-hugo check
 
 .DEFAULT_GOAL := help
 
@@ -9,6 +9,7 @@ help:
 	@echo ""
 	@echo "Install tools:"
 	@echo "  install-difftastic - install difftastic"
+	@echo "  install-hugo       - install Hugo"
 	@echo "Run 'make help-all' to show all targets."
 
 help-all: help
@@ -40,6 +41,9 @@ mac:
 
 install-difftastic:
 	bash common/scripts/install/install-difftastic.sh
+
+install-hugo:
+	bash common/scripts/install/install-hugo.sh
 
 check:
 	@echo "ALL CHECKS PASSED"
