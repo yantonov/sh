@@ -20,10 +20,10 @@ echo "Latest version: ${LATEST_VERSION}"
 VERSION="${LATEST_VERSION}"
 TARGET_DIR="${HOME}/Development/bin"
 HUGO_DIR="hugo-${VERSION}"
+LOCAL_BIN_DIR="${LOCAL_BIN:-${HOME}/.local/bin}"
 
 if [ -d "${TARGET_DIR}/${HUGO_DIR}" ]; then
     echo "hugo ${VERSION} already exists"
-    exit 1
 fi
 
 PLATFORM=$(uname)
@@ -50,53 +50,46 @@ case "${PLATFORM}" in
         ;;
 esac
 
-cd "${HOME}/Downloads" || exit 1
+if [ ! -d "${TARGET_DIR}/${HUGO_DIR}" ]; then
+    cd "${HOME}/Downloads" || exit 1
 
-mkdir -p "${HUGO_DIR}"
+    mkdir -p "${HUGO_DIR}"
 
-echo "Downloading ${DIST_URL}"
+    echo "Downloading ${DIST_URL}"
 
-curl -fL -o "${TARGET_DIST_FILENAME}" "${DIST_URL}" || {
-    echo "download failed"
-    exit 1
-}
+    curl -fL -o "${TARGET_DIST_FILENAME}" "${DIST_URL}" || {
+        echo "download failed"
+        exit 1
+    }
 
-case "${PLATFORM}" in
-    Linux)
-        tar xfv "${TARGET_DIST_FILENAME}" --directory "${HUGO_DIR}" || {
-            echo "failed to extract archive"
-            exit 1
-        }
-        ;;
-    Darwin)
-        pkgutil --expand-full "${TARGET_DIST_FILENAME}" "${HUGO_DIR}/expanded" || {
-            echo "failed to extract package"
-            exit 1
-        }
-        ;;
-    MINGW*)
-        unzip -d "${HUGO_DIR}" "${TARGET_DIST_FILENAME}" || {
-            echo "failed to extract archive"
-            exit 1
-        }
-        ;;
-esac
+    case "${PLATFORM}" in
+        Linux)
+            tar xfv "${TARGET_DIST_FILENAME}" --directory "${HUGO_DIR}" || {
+                echo "failed to extract archive"
+                exit 1
+            }
+            ;;
+        Darwin)
+            pkgutil --expand-full "${TARGET_DIST_FILENAME}" "${HUGO_DIR}/expanded" || {
+                echo "failed to extract package"
+                exit 1
+            }
+            ;;
+        MINGW*)
+            unzip -d "${HUGO_DIR}" "${TARGET_DIST_FILENAME}" || {
+                echo "failed to extract archive"
+                exit 1
+            }
+            ;;
+    esac
 
-mkdir -p "${TARGET_DIR}"
-mv "${HUGO_DIR}" "${TARGET_DIR}"
+    mkdir -p "${TARGET_DIR}"
+    mv "${HUGO_DIR}" "${TARGET_DIR}"
 
-# clean up
-rm -f "${TARGET_DIST_FILENAME}"
-
-cd "${TARGET_DIR}" || exit 1
-
-if [ -L "hugo" ]; then
-    echo "delete old symlink to hugo dist..."
-    rm -fv hugo
-    echo "old symlink was deleted"
+    rm -f "${TARGET_DIST_FILENAME}"
 fi
 
-cd "${HUGO_DIR}" || exit 1
+cd "${TARGET_DIR}/${HUGO_DIR}" || exit 1
 
 mkdir -p bin
 
@@ -107,11 +100,11 @@ if [ -z "${VERSIONED_EXECUTABLE}" ]; then
     exit 1
 fi
 
-ln -sf "$(pwd)/${VERSIONED_EXECUTABLE#./}" bin/hugo
-ln -sfn "$(pwd)" ../hugo
+ln -sfn "$(pwd)/${VERSIONED_EXECUTABLE#./}" bin/hugo
+ln -sfn "$(pwd)" "${TARGET_DIR}/hugo"
 
-LOCAL_BIN_DIR="${LOCAL_BIN:-${HOME}/.local/bin}"
 mkdir -p "${LOCAL_BIN_DIR}"
 ln -sfn "$(pwd)" "${LOCAL_BIN_DIR}/hugo"
+ln -sfn "$(pwd)" "${LOCAL_BIN_DIR}/hugo_distribution"
 
 echo "hugo ${VERSION} has successfully installed :-)"
