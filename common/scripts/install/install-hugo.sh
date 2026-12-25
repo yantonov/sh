@@ -34,6 +34,11 @@ case "${PLATFORM}" in
         TARGET_DIST_FILENAME="hugo-${VERSION}.tar.gz"
         EXECUTABLE_NAME="hugo"
         ;;
+    Darwin)
+        DIST_URL="https://github.com/gohugoio/hugo/releases/download/v${VERSION}/hugo_${VERSION}_darwin-universal.pkg"
+        TARGET_DIST_FILENAME="hugo-${VERSION}.pkg"
+        EXECUTABLE_NAME="hugo"
+        ;;
     MINGW*)
         DIST_URL="https://github.com/gohugoio/hugo/releases/download/v${VERSION}/hugo_extended_${VERSION}_windows-amd64.zip"
         TARGET_DIST_FILENAME="hugo-${VERSION}.zip"
@@ -60,6 +65,12 @@ case "${PLATFORM}" in
     Linux)
         tar xfv "${TARGET_DIST_FILENAME}" --directory "${HUGO_DIR}" || {
             echo "failed to extract archive"
+            exit 1
+        }
+        ;;
+    Darwin)
+        pkgutil --expand-full "${TARGET_DIST_FILENAME}" "${HUGO_DIR}/expanded" || {
+            echo "failed to extract package"
             exit 1
         }
         ;;
@@ -96,7 +107,7 @@ if [ -z "${VERSIONED_EXECUTABLE}" ]; then
     exit 1
 fi
 
-ln -sf "$(pwd)/$(basename "${VERSIONED_EXECUTABLE}")" bin/hugo
+ln -sf "$(pwd)/${VERSIONED_EXECUTABLE#./}" bin/hugo
 ln -sfn "$(pwd)" ../hugo
 
 LOCAL_BIN_DIR="${LOCAL_BIN:-${HOME}/.local/bin}"
