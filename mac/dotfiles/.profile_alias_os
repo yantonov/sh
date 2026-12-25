@@ -10,3 +10,6 @@ alias l.='ls -d .* -G '
 
 # reload
 alias reloaddot='source .bash_profile'
+
+# Runs in a subshell so the working directory stays put regardless of exit status.
+alias better-said='( mkdir -p "${TMPDIR:-/tmp}/better-said" && cd "${TMPDIR:-/tmp}/better-said" && prosecraft --harness codex --prompt "asd-ste100, make polite" )'
