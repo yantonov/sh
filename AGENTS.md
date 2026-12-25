@@ -12,14 +12,6 @@ linked into `$HOME` with the `dot` tool.
 - `common/scripts/`, `linux/scripts/`, `mac/scripts/`, `windows/scripts/` — helpers that
   are **not** linked; they are run in place or copied by hand.
 
-## Starting a session
-Work lives in `bl` tickets: one committed `backlog.md` derived from `.tickets/`, so the
-tracker stays in the repo and never drifts from the code.
-- `bl available` — claimable tickets (open, deps satisfied)
-- `bl started` — tickets in progress
-- `bl show <id> --json` — one ticket in full
-- `bl help` — the full command surface
-
 ## Commands
 - Link one set of dot files: `make common`, `make linux`, `make mac`
   (each runs `dot link` inside that directory's `dotfiles/`; the target is `$HOME`)
@@ -31,7 +23,6 @@ A change is done only when:
 - `make check` is green, and the links for the directory you changed were confirmed with
   `dot check` from inside that `dotfiles/` directory (`cd linux/dotfiles && dot check`).
 - The changed script was run once, or the reason it could not be run is stated.
-- The ticket is closed with `bl done <id>`.
 
 NOT done: "the file is written", "looks right", "works on my machine".
 
@@ -51,10 +42,6 @@ NOT done: "the file is written", "looks right", "works on my machine".
 5. MUST NOT: commit secrets, and never in `dotfiles/` — see rule 4.
 
 ## Work rules
-- **WIP=1.** Claim one ticket at a time: `bl start <id>`, and close it with `bl done <id>`
-  before claiming another.
-- Stay inside the claimed ticket. Record any other problem with `bl add "<title>"` and
-  continue.
 - Priority order: correctness → performance → style.
 
 ## Escalate to human (stop and ask)
