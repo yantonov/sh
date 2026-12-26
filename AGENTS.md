@@ -33,4 +33,7 @@ linked into `$HOME` with the `dot` tool.
    file. The README's rule is that such things live in `.profile_tokens` and other
    untracked files, because this repo is public.
 5. MUST NOT: commit secrets, and never in `dotfiles/` — see rule 4.
+6. MUST: make every script exposed through a Make target idempotent. Re-running it
+   must leave the intended installed state in place without accumulating changes or
+   damaging an existing conflicting file.
 

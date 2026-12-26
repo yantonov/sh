@@ -1,4 +1,4 @@
-.PHONY: help help-all install common linux mac install-docker install-difftastic install-hugo install-prosecraft check
+.PHONY: help help-all install common linux mac install-docker install-vscode install-difftastic install-hugo install-prosecraft check
 
 .DEFAULT_GOAL := help
 
@@ -14,6 +14,7 @@ help:
 	@echo ""
 	@echo "Install macOS tools:"
 	@echo "  install-docker     link Docker Desktop commands"
+	@echo "  install-vscode     install VS Code extensions"
 	@echo "Run 'make help-all' to show all targets."
 
 help-all: help
@@ -45,6 +46,9 @@ mac:
 
 install-docker:
 	sh mac/scripts/install/install-docker.sh
+
+install-vscode:
+	bash mac/scripts/install/install-vscode.sh
 
 install-difftastic:
 	bash common/scripts/install/install-difftastic.sh
