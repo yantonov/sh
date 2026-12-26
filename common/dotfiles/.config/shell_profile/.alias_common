@@ -13,5 +13,8 @@ alias gitrepos="cd $GIT_REPOS"
 alias devbin="cd $DEVELOPMENT_BIN"
 alias devsh="cd $DEVELOPMENT_SH"
 alias mybin="cd $LOCAL_BIN"
-alias dl="cd ~/Downloads"
 alias dopdf="${HOME}/Development/git/cli/clean-pdf/bin/do.sh"
+## compact version
+alias g="cd $GIT_REPOS"
+alias dl="cd ~/Downloads"
+
