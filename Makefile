@@ -1,4 +1,4 @@
-.PHONY: help help-all install common linux mac install-difftastic install-hugo install-prosecraft check
+.PHONY: help help-all install common linux mac install-docker install-difftastic install-hugo install-prosecraft check
 
 .DEFAULT_GOAL := help
 
@@ -7,9 +7,13 @@ help:
 	@echo "Install targets:"
 	@echo "  install - link common and OS-specific dot files"
 	@echo ""
-	@echo "Install tools:"
+	@echo "Install common tools:"
 	@echo "  install-difftastic - install difftastic"
-	@echo "  install-hugo       - install Hugo\n  install-prosecraft - install Prosecraft"
+	@echo "  install-hugo       - install Hugo"
+	@echo "  install-prosecraft - install Prosecraft"
+	@echo ""
+	@echo "Install macOS tools:"
+	@echo "  install-docker     link Docker Desktop commands"
 	@echo "Run 'make help-all' to show all targets."
 
 help-all: help
@@ -38,6 +42,9 @@ linux:
 
 mac:
 	cd mac/dotfiles && dot link
+
+install-docker:
+	sh mac/scripts/install/install-docker.sh
 
 install-difftastic:
 	bash common/scripts/install/install-difftastic.sh
