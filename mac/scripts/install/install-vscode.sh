@@ -26,6 +26,7 @@ fi
 
 extensions=(
     mogelbrod.quickopener
+    hideoo.create
 )
 
 for extension in "${extensions[@]}"; do
