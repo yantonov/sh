@@ -16,24 +16,32 @@ linked into `$HOME` with the `dot` tool.
 - `make common`, `make linux`, and `make mac` link the corresponding dotfiles.
 
 ## Install targets
-- `make install-difftastic` runs `common/scripts/install/install-difftastic.sh`.
+- Run `make help-all` to list all targets.
 - Keep the root Makefile help output in sync when adding or changing user-facing targets.
 
 ## Hard constraints (MUST / MUST NOT)
-1. MUST: link with `dot` from inside the relevant `dotfiles/` directory, not with `ln` or
+1. MUST: link dotfiles with `dot` from inside the relevant `dotfiles/` directory, not with `ln` or
    `cp`. `dot` keeps a timestamped backup of whatever it replaces, so an overridden
    file can be recovered.
 2. MUST: keep `dotfiles/` trees mirroring `$HOME` exactly. `dot` maps every file under
    `dotfiles/` to the same relative path in `$HOME`, so an extra directory level
    silently writes into the wrong home directory.
-3. MUST: keep every file that `dot` links **inside** its platform directory, and never
-   link the same `$HOME` path from two platform directories. `common` is applied first,
-   then `linux` or `mac`; an overlap makes the order, not the intent, decide the result.
-4. MUST NOT: add credentials or machine-local values (tokens, hosts, keys) to a linked
-   file. The README's rule is that such things live in `.profile_tokens` and other
-   untracked files, because this repo is public.
-5. MUST NOT: commit secrets, and never in `dotfiles/` — see rule 4.
-6. MUST: make every script exposed through a Make target idempotent. Re-running it
+3. MUST: keep each linked file inside its platform directory. Paths under
+   `common/dotfiles/` must not also appear under `linux/dotfiles/` or `mac/dotfiles/`.
+   Linux and macOS may share relative paths because `make install` applies only
+   one of them after `common`.
+4. MUST NOT: commit secrets or put credentials or machine-local values in linked files.
+   Keep them in untracked files such as `$HOME/.profile_tokens` outside the dotfiles trees.
+5. MUST: make every script exposed through a Make target idempotent. Re-running it
    must leave the intended installed state in place without accumulating changes or
    damaging an existing conflicting file.
 
+## Verification
+- `make check` is a placeholder that always passes. Do not rely on it for verification.
+- Check modified shell scripts with `sh -n` or `bash -n`, matching the interpreter
+  used to run them.
+- Run `make help-all` after changing Make targets.
+- Test linking and installation in an isolated environment to avoid changing
+  the user's machine during verification.
+- Run changed installers twice there and verify that the second run leaves
+  the installed state unchanged.
